@@ -10,7 +10,6 @@ struct tnode
     struct tnode *right;
 };
 
-// Inorder: Left -> Root -> Right
 void inorder(struct tnode *root)
 {
     if (root == NULL)
@@ -21,7 +20,6 @@ void inorder(struct tnode *root)
     inorder(root->right);
 }
 
-// Preorder: Root -> Left -> Right
 void preorder(struct tnode *root)
 {
     if (root == NULL)
@@ -32,7 +30,6 @@ void preorder(struct tnode *root)
     preorder(root->right);
 }
 
-// Postorder: Left -> Right -> Root
 void postorder(struct tnode *root)
 {
     if (root == NULL)
@@ -43,7 +40,6 @@ void postorder(struct tnode *root)
     printf("%d\t", root->data);
 }
 
-// Level-order: Visit nodes level by level
 void levelorder(struct tnode *root)
 {
     struct tnode *queue[MAX_NODES];
@@ -84,7 +80,6 @@ void levelorder(struct tnode *root)
     }
 }
 
-// Insert a node into the binary search tree
 void insert(struct tnode **root, int data)
 {
     struct tnode *temp, *cur;
@@ -146,7 +141,6 @@ void insert(struct tnode **root, int data)
     }
 }
 
-// Free all allocated nodes before exiting
 void free_tree(struct tnode *root)
 {
     if (root == NULL)
