@@ -38,6 +38,7 @@ void dequeue()
     else
     {
         printf("%d dequeued from the queue\n", queue[front]);
+        front++;
     }
 }
 
