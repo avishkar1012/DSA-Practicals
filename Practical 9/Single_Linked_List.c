@@ -4,7 +4,6 @@
 
 struct node {
     int data;
-    struct node *prev;
     struct node *next;
 };
 
@@ -12,75 +11,72 @@ struct node *start = NULL;
 
 void insert_begin();
 void insert_last();
-void insert_locc();
+void insert_position();
 void delete_begin();
 void delete_last();
-void delete_locc();
+void delete_position();
 void display();
 
 int main()
 {
     int choice = 0;
 
-    printf("Doubly Linked List Operations....\n");
-
-    printf("Size of data part = %d", sizeof(start->data));
-    printf("\tSize of prev address=%d", sizeof(start->prev));
-    printf("\tSize of next address=%d", sizeof(start->next));
+    printf("Size of data = %d\tSize of Link = %d", sizeof(start->data), sizeof(start->next));
     printf("\nSize of node = %d", sizeof(struct node));
 
-    while (1) {
-    printf("===Doubly Linked List operations menu===\n");
-    printf("1.Insert at the beginning\n");
-    printf("2.Insert at the last\n");
-    printf("3.Insert at some position\n");
-    printf("4.Delete from the beginning\n");
-    printf("5.Delete from the last\n");
-    printf("6.Delete from some position\n");
-    printf("7.Display the List\n");
-    printf("8.Exit\n");
-
-    printf("Enter the operation you want to performed: ");
-    scanf("%d", &choice);
-
-    switch (choice)
+    while (1)
     {
-    case 1:
-        insert_begin();
-        break;
+        printf("---Linked List Operations menu---\n");
+        printf("1. Insert at the beginning\n");
+        printf("2. Insert at the last\n");
+        printf("3. Insert at the position\n");
+        printf("4. Delete at the beginning\n");
+        printf("5. Delete at the last\n");
+        printf("6. Delete at position\n");
+        printf("7. Display the nodes\n");
+        printf("8. Exit\n");
 
-    case 2:
-        insert_last();
-        break;
+        printf("Enter Your Choice: ");
+        scanf("%d", &choice);
 
-    case 3:
-        insert_locc();
-        break;
+        switch (choice)
+        {
+        case 1:
+            insert_begin();
+            break;
 
-    case 4:
-        delete_begin();
-        break;
+        case 2:
+            insert_last();
+            break;
 
-    case 5:
-        delete_last();
-        break;
+        case 3:
+            insert_position();
+            break;
 
-    case 6:
-        delete_locc();
-        break;
+        case 4:
+            delete_begin();
+            break;
 
-    case 7:
-        display();
-        break;
+        case 5:
+            delete_last();
+            break;
 
-    case 8:
-        printf("Exiting...");
-        return 0;
+        case 6:
+            delete_position();
+            break;
 
-    default:
-        printf("Invalid choice. Choose from 1 to 8\n");
-        break;
-    }
+        case 7:
+            display();
+            break;
+
+        case 8:
+            printf("Exiting the program\n");
+            return 0;
+
+        default:
+            printf("Invalid Choice\n");
+            break;
+        }
     }
     return 0;
 }
@@ -98,16 +94,9 @@ void insert_begin()
         printf("\nEnter the value: ");
         scanf("%d", &value);
         p->data = value;
-        p->prev = NULL;
         p->next = start;
-
-        if (start != NULL)
-        {
-            start->prev = p;
-        }
-
         start = p;
-        printf("\nNode inserted into the list at the beginning: %d\n", p->data);
+        printf("\nNode inserted into the list\n");
     }
 }
 
@@ -115,24 +104,25 @@ void insert_last()
 {
     struct node *p, *temp;
     int value;
+    p = (struct node *)malloc(sizeof(struct node));
+    printf("Address of Node = %p", (void*)p);
 
-    p = malloc(sizeof(struct node));
-
-    if (p == NULL) {
-        printf("Memory allocation failed.\n");
-        return;
+    if (p == NULL)
+    {
+        printf("\nOverflow\n");
+    }
+    else
+    {
+        printf("Enter the value: ");
+        scanf("%d", &value);
+        p->data = value;
+        p->next = NULL;
     }
 
-    printf("Enter the value: ");
-    scanf("%d", &value);
-
-    p->data = value;
-    p->next = NULL;
-
     if (start == NULL) {
-        p->prev = NULL;
         start = p;
-    } else {
+    } else
+    {
         temp = start;
 
         while (temp->next != NULL) {
@@ -140,169 +130,129 @@ void insert_last()
         }
 
         temp->next = p;
-        p->prev = temp;
-    }
 
-    printf("Node inserted at the end: %d\n", p->data);
+        printf("Node inserted at the last of the list\n");
+    }
 }
 
-void insert_locc()
+void insert_position()
 {
     struct node *p, *temp;
     int value, pos, i;
+    p = (struct node *)malloc(sizeof(struct node));
+    printf("Address of Node = %p", (void *)p);
 
-    printf("Enter the position: ");
-    scanf("%d", &pos);
-
-    if (pos < 1) {
-        printf("Invalid position.\n");
-        return;
-    }
-
-    p = malloc(sizeof(struct node));
 
     if (p == NULL) {
-        printf("Memory allocation failed.\n");
-        return;
-    }
-
-    printf("Enter the value: ");
-    scanf("%d", &value);
-
-    p->data = value;
-
-    if (pos == 1) {
-        p->prev = NULL;
-        p->next = start;
-
-        if (start != NULL) {
-            start->prev = p;
-        }
-
-        start = p;
+        printf("\nOverflow\n");
     } else {
-        temp = start;
+        printf("\nEnter the position: ");
+        scanf("%d", &pos);
+        printf("\nEnter the value: ");
+        scanf("%d", &value);
+        p->data = value;
 
-        for (i = 1; i < pos - 1 && temp != NULL; i++) {
-            temp = temp->next;
+        if (pos == 1) {
+            p->next = start;
+            start = p;
+
+            printf("Node inserted at the beginning or position 1\n");
+        } else {
+            temp = start;
+            while (i < pos - 1 && temp != NULL) {
+                temp = temp->next;
+                i++;
+            }
+            if (temp == NULL) {
+                printf("\nPosition out of bounds\n");
+            } else {
+                p->next = temp->next;
+                temp->next = p;
+
+                printf("Node inserted at the position %d\n", pos);
+            }
         }
-
-        if (temp == NULL) {
-            printf("Position out of bounds.\n");
-            free(p);
-            return;
-        }
-
-        p->next = temp->next;
-        p->prev = temp;
-
-        if (temp->next != NULL) {
-            temp->next->prev = p;
-        }
-
-        temp->next = p;
     }
-
-    printf("Node inserted successfully at position %d.\n", pos);
 }
 
 void delete_begin()
 {
-    struct node *p;
-    int value;
+    struct node *temp;
 
     if (start == NULL) {
-        printf("List is empty.\n");
-        return;
+        printf("Underflow..!! List is empty.\n");
+    } else {
+        temp = start;
+        start = start->next;
+        free(temp);
+
+        printf("Node deleted from the beginning\n");
     }
-
-    p = start;
-    value = p->data;
-
-    start = start->next;
-
-    if (start != NULL) {
-        start->prev = NULL;
-    }
-
-    free(p);
-
-    printf("Node deleted from the beginning: %d\n", value);
 }
 
 void delete_last()
 {
-    struct node *p;
-    int value;
+    struct node *temp;
 
-    if (start == NULL) {
-        printf("List is empty.\n");
-        return;
-    }
-
-    p = start;
-
-    while (p->next != NULL) {
-        p = p->next;
-    }
-
-    value = p->data;
-
-    if (p->prev == NULL) {
+    if (start == NULL)
+    {
+        printf("Underflow..!! List is empty\n");
+    } else if (start->next == NULL) {
+        free(start);
         start = NULL;
-    } else {
-        p->prev->next = NULL;
     }
+    else {
+        temp = start;
 
-    free(p);
+        while (temp->next->next != NULL)
+        {
+            temp = temp->next;
+        }
+        free(temp->next);
+        temp->next = NULL;
 
-    printf("Last node deleted: %d\n", value);
+        printf("Node deleted from the last\n");
+    }
 }
 
-void delete_locc()
+void delete_position()
 {
-    struct node *p;
-    int pos, i, value;
+    struct node *temp, *del;
+    int pos, i;
 
-    if (start == NULL) {
-        printf("List is empty.\n");
-        return;
-    }
-
-    printf("Enter the position to delete: ");
+    printf("Enter position: ");
     scanf("%d", &pos);
 
-    if (pos < 1) {
-        printf("Invalid position.\n");
+    if (start == NULL) {
+        printf("Underflow..!! List is empty\n");
+        return;
+    } else if (pos == 1) {
+        temp = start;
+        start = start->next;
+        free(temp);
+
+        printf("Node deleted from position\n");
         return;
     }
+    else {
+        temp = start;
 
-    p = start;
+        for (int i = 1; i < pos - 1; i++)
+        {
+            temp = temp->next;
+        }
 
-    for (i = 1; i < pos && p != NULL; i++) {
-        p = p->next;
+        if (temp == NULL || temp->next == NULL)
+        {
+            printf("Position out of bounds\n");
+        } else {
+            del = temp->next;
+            temp->next = del->next;
+            free(del);
+
+            printf("Node deleted from position %d\n", pos);
+        }
     }
-
-    if (p == NULL) {
-        printf("Position out of bounds.\n");
-        return;
-    }
-
-    value = p->data;
-
-    if (p->prev != NULL) {
-        p->prev->next = p->next;
-    } else {
-        start = p->next;
-    }
-
-    if (p->next != NULL) {
-        p->next->prev = p->prev;
-    }
-
-    free(p);
-
-    printf("Node deleted from position %d: %d\n", pos, value);
 }
 
 void display()
@@ -312,13 +262,14 @@ void display()
 
     if (p == NULL)
     {
-        printf("\nList is empty.\n");
+        printf("\nList is empty\n");
     } else {
         printf("\nPrinting Values: \n");
-        while (p != NULL)  {
-            printf("%d : %p <--> ", p->data, (void*)p);
+        while (p != NULL)
+        {
+            printf("%d : %p -> ", p->data, (void *)p);
             p = p->next;
+        }
     }
     printf("NULL\n");
-    }
 }
